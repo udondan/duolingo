@@ -38,6 +38,7 @@ Duolingo library dependency.
   - [Quick Start](#quick-start)
   - [API Reference](#api-reference)
 - [Development](#development)
+- [Security and contributing](#security-and-contributing)
 - [Disclaimer](#disclaimer)
 
 ---
@@ -531,33 +532,12 @@ try {
 
 ## Development
 
-```bash
-git clone https://github.com/udondan/duolingo.git
-cd duolingo
-mise install   # Node.js and Bun, versions from mise.toml
-bun install
-
-# Build
-bun run build
-
-# Run tests (unit + integration)
-bun run test
-
-# Integration tests require credentials:
-export DUOLINGO_USERNAME="your_username"
-export DUOLINGO_JWT="your_jwt_token"
-bun run test
-
-# Type-check without building
-bun run typecheck
-
-# Run MCP server in dev mode (no build step)
-bun run dev
-```
+Setup, tests, the rules for MCP tools and commits are described in
+[CONTRIBUTING.md](https://github.com/udondan/duolingo/blob/main/CONTRIBUTING.md).
 
 ### Project Structure
 
-```
+```text
 src/
 ├── index.ts           # Library entry point — exports client, types, errors
 ├── cli.ts             # `duolingo` binary
@@ -568,11 +548,17 @@ src/
 │   └── config-file.ts # ~/.config/duolingo/config loader
 ├── client/
 │   ├── duolingo.ts    # DuolingoClient — all API methods
+│   ├── courses.ts     # Picking the course to switch to
+│   ├── tts.ts         # TTS voices and audio URLs
 │   ├── types.ts       # TypeScript interfaces for all API responses
 │   └── errors.ts      # Custom error classes
 ├── views/
-│   ├── account.ts     # Account queries: data + markdown
-│   ├── language.ts    # Language queries: data + markdown
+│   ├── account.ts     # Languages, courses, shop, health, currencies
+│   ├── language.ts    # Language details, progress, topics, words, audio
+│   ├── path-course.ts # Courses on the learning path
+│   ├── profile.ts     # User info and settings
+│   ├── progress.ts    # Streak, daily XP, streak goal, calendar
+│   ├── social.ts      # Friends and leaderboard
 │   └── view.ts        # View type and rendering
 └── tools/
     ├── account.ts     # Account tools
@@ -593,6 +579,13 @@ src/
 | `/2017-06-30/sessions`                     | Current     | TTS voice discovery                           |
 
 ---
+
+## Security and contributing
+
+Please report vulnerabilities privately as described in
+[SECURITY.md](https://github.com/udondan/duolingo/blob/main/SECURITY.md), not in
+a public issue. To contribute, see
+[CONTRIBUTING.md](https://github.com/udondan/duolingo/blob/main/CONTRIBUTING.md).
 
 ## License
 
