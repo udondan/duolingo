@@ -120,7 +120,11 @@ When the code or the build starts to depend on another file, add it there, or
 the tests are skipped. CI also checks the package with `npm pack --dry-run`,
 builds the Docker image, validates `server.json` when it changes, and runs
 actionlint, zizmor and qlty, which fails on new code smells compared to main.
-CodeQL runs in its own workflow.
+
+CodeQL (`.github/workflows/codeql.yml`) runs from the CI workflow, one analysis
+per language, each only when its `codeql-<language>` filter matches. The
+`required` job covers it: a skipped analysis passes, and an analysis fails on
+an alert of severity `error` or of security severity high or above.
 
 Node stays on the same major version as the base image of the `Dockerfile`, and
 Bun on the version of the Bun image there. Change them together.
