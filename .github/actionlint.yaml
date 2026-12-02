@@ -1,0 +1,4 @@
+paths:
+  .github/workflows/ci.yml:
+    ignore:
+      - 'reusable workflow call "\$/\.github/workflows/codeql\.yml"'
