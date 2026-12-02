@@ -1,4 +1,4 @@
-name: CI
+name: Test
 
 on:
   pull_request:
@@ -89,10 +89,10 @@ jobs:
               - Dockerfile
               - .dockerignore
               - docker-mcp.yml
-              - .github/workflows/ci.yml
+              - .github/workflows/test.yml
             mcp-registry:
               - server.json
-              - .github/workflows/ci.yml
+              - .github/workflows/test.yml
 
   ci:
     name: Lint, typecheck & test

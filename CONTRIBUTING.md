@@ -109,19 +109,19 @@ after a build, and fails on warnings.
 
 ## CI
 
-Every job of `ci.yml` waits for its turn in a queue (job `Queue`), because the
+Every job of `test.yml` waits for its turn in a queue (job `Queue`), because the
 integration tests of all runs share one live Duolingo account. Pull requests
 from forks skip the queue and get no credentials, so they run the unit tests
 only.
 
 On pull requests, the tests and the Docker job only run if the pull request
-changes files listed in the `changes` filter of `.github/workflows/ci.yml`.
+changes files listed in the `changes` filter of `.github/workflows/test.yml`.
 When the code or the build starts to depend on another file, add it there, or
 the tests are skipped. CI also checks the package with `npm pack --dry-run`,
 builds the Docker image, validates `server.json` when it changes, and runs
 actionlint, zizmor and qlty, which fails on new code smells compared to main.
 
-CodeQL (`.github/workflows/codeql.yml`) runs from the CI workflow, one analysis
+CodeQL (`.github/workflows/codeql.yml`) runs from the Test workflow, one analysis
 per language, each only when its `codeql-<language>` filter matches. The
 `required` job covers it: a skipped analysis passes, and an analysis fails on
 an alert of severity `error` or of security severity high or above.
