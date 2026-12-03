@@ -50,12 +50,15 @@ The CLI, the MCP server and the library all require a Duolingo JWT token for aut
 1. Log in to [duolingo.com](https://www.duolingo.com) in your browser.
 2. Open the browser developer console (F12 → Console tab).
 3. Run:
+
    ```js
    document.cookie.match(new RegExp('(^| )jwt_token=([^;]+)'))[0].slice(11);
    ```
+
 4. Copy the output — that is your JWT token.
 
-> **Note**: JWT tokens expire. If you get authentication errors, repeat the steps above.
+> **Note**: JWT tokens expire. If you get authentication errors, repeat the
+> steps above.
 
 ---
 
