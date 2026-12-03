@@ -89,11 +89,13 @@ name = "hadolint"
 name = "trivy"
 drivers = ["config", "fs-secret"]
 
-# Shell: .github/scripts/check-codeql-results.sh. shellcheck catches shell bugs.
-# shfmt is left out on purpose: it only formats to tab indentation (qlty does
-# not pass per-plugin args), which would fight the project's 2-space shell style.
+# Shell: .github/scripts/check-codeql-results.sh. shellcheck catches shell bugs,
+# shfmt enforces the formatting (tab indentation, its default).
 [[plugin]]
 name = "shellcheck"
+
+[[plugin]]
+name = "shfmt"
 
 # TypeScript/JavaScript: fast lint pass. Runs next to ESLint, which keeps the
 # type-checked rules oxlint has no typechecker for (see eslint.config.js).
