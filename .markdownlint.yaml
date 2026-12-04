@@ -1,0 +1,9 @@
+# markdownlint configuration. Kept minimal: only where the default rule does
+# not fit this project's hand-authored docs.
+
+# Line length: prose is reflowed to fit, but the README's command/tool tables
+# and the fenced shell/JS snippets (cosign, curl, docker commands) are kept on
+# one line on purpose. markdownlint's own options exempt those two cases.
+MD013:
+  code_blocks: false
+  tables: false
