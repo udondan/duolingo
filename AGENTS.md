@@ -3,7 +3,8 @@
 Instructions for coding agents. `CLAUDE.md` is a symlink to this file.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change anything: its rules
-for setup, tests and commits apply to agents too.
+for setup, tests and commits apply to agents too. Run `mise run hooks` before
+the first commit, and never bypass the hooks with `--no-verify`.
 
 TypeScript SDK, CLI and MCP server for the unofficial Duolingo REST API. Uses
 the MCP SDK with stdio transport, commander for the CLI, Zod for input
