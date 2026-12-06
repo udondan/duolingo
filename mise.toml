@@ -25,6 +25,20 @@ _.file = ".env"
 description = "Install dependencies from bun.lock"
 run = "bun install --frozen-lockfile"
 
+[tasks.hooks]
+description = "Install the git hooks from .githooks as symlinks"
+# The hooks directory is shared by all worktrees; the links point to the main
+# checkout's copies of the scripts.
+run = """
+hooks="$(git rev-parse --path-format=absolute --git-common-dir)/hooks"
+mkdir -p "$hooks"
+for path in .githooks/*; do
+  hook="$(basename "$path")"
+  ln -sf "../../.githooks/$hook" "$hooks/$hook"
+  echo "installed $hooks/$hook"
+done
+"""
+
 [tasks.build]
 description = "Compile TypeScript to dist/"
 run = "bun run build"

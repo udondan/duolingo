@@ -7,10 +7,26 @@ package manager, and Node runs the CLI, the MCP server, the tests and the
 Docker image. Run commands with `mise run <task>`, so the pinned versions are
 used. The tasks install the dependencies first where needed.
 
+For the git hooks you also need [qlty](https://docs.qlty.sh/cli/quickstart),
+[jq](https://jqlang.org/download/) and [mise](https://mise.jdx.dev).
+
 ```sh
 mise install
 mise run install   # bun install --frozen-lockfile
+mise run hooks
 ```
+
+`mise run hooks` installs the pre-commit hook, which checks what the fast CI
+jobs check:
+
+- `bun run typecheck`, `bun run lint` and `bun run format:check`.
+- The qlty checks (`qlty check --all`) and the qlty code smells that are new
+  against `origin/main`.
+- When the commit changes `.github/` or `mise.toml`, also actionlint (with
+  shellcheck) and zizmor (offline) in the versions of `mise.toml`.
+
+The hook does not run the tests, because they call the live API when
+credentials are set. Never bypass the hooks with `--no-verify`.
 
 | Command                    | What it does                                                     |
 | -------------------------- | ---------------------------------------------------------------- |
