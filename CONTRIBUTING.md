@@ -16,8 +16,8 @@ mise run install   # bun install --frozen-lockfile
 mise run hooks
 ```
 
-`mise run hooks` installs the pre-commit hook, which checks what the fast CI
-jobs check:
+`mise run hooks` installs the pre-commit hook. Run it again in the main
+checkout after a hook was added. The hook checks what the fast CI jobs check:
 
 - `bun run typecheck`, `bun run lint` and `bun run format:check`.
 - The qlty checks (`qlty check --all`) and the qlty code smells that are new
