@@ -89,13 +89,18 @@ name = "hadolint"
 name = "trivy"
 drivers = ["config", "fs-secret"]
 
-# Shell: .github/scripts/check-codeql-results.sh. shellcheck catches shell bugs,
+# Shell: .github/scripts/check-codeql-results.sh and the git hooks in
+# .githooks/. shellcheck catches shell bugs,
 # shfmt enforces the formatting (tab indentation, its default).
 [[plugin]]
 name = "shellcheck"
 
 [[plugin]]
 name = "shfmt"
+
+# qlty doesn't detect the git hooks by their shebang, so list them by path.
+[file_types.shell]
+globs = ["*.sh", "*.bash", ".githooks/*"]
 
 # TypeScript/JavaScript: fast lint pass. Runs next to ESLint, which keeps the
 # type-checked rules oxlint has no typechecker for (see eslint.config.js).
