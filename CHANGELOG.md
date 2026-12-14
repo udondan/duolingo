@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.2](https://github.com/udondan/duolingo/compare/v3.0.1...v3.0.2) (2026-12-14)
+
+
+### Dependencies
+
+* **deps:** update node.js to 86e5f87 ([#180](https://github.com/udondan/duolingo/issues/180)) ([4a67a39](https://github.com/udondan/duolingo/commit/4a67a3992c04e553d7f6725befd7dc563a49f357))
+
 ## [3.0.1](https://github.com/udondan/duolingo/compare/v3.0.0...v3.0.1) (2026-12-08)
 
 
