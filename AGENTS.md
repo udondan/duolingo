@@ -27,9 +27,9 @@ validation, and Axios for HTTP.
   `~/.config/duolingo/config`, mode 0600)
 - **Server name:** `duolingo_mcp`
 
-Never run the tests with credentials in the environment or in `.env` unless
-the user asks for it: they then call the live API (see "The live API" in
-CONTRIBUTING.md).
+Never run the live API tests (`mise run test:live`, or the tests with
+`DUOLINGO_LIVE_TESTS=1`) unless the user asks for it: they call the live API
+with the user's account (see "The live API" in CONTRIBUTING.md).
 
 ---
 

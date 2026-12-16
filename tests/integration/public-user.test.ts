@@ -9,6 +9,7 @@
  * layer (not just the client layer).
  *
  * Requirements:
+ *   DUOLINGO_LIVE_TESTS=1  — opt-in, the tests are skipped without it
  *   DUOLINGO_USERNAME      — authenticated Duolingo username
  *   DUOLINGO_JWT           — JWT token for the authenticated user
  *   DUOLINGO_TEST_USERNAME — a different public Duolingo account to query
@@ -33,13 +34,14 @@ import { callTool } from '../helpers.js';
 // Setup
 // ---------------------------------------------------------------------------
 
+const LIVE = process.env.DUOLINGO_LIVE_TESTS === '1';
 const AUTH_USERNAME = process.env.DUOLINGO_USERNAME;
 const JWT = process.env.DUOLINGO_JWT;
 const TEST_USERNAME = process.env.DUOLINGO_TEST_USERNAME;
 
 const SKIP =
-  !AUTH_USERNAME || !JWT || !TEST_USERNAME
-    ? 'Skipping: DUOLINGO_USERNAME, DUOLINGO_JWT, or DUOLINGO_TEST_USERNAME not set'
+  !LIVE || !AUTH_USERNAME || !JWT || !TEST_USERNAME
+    ? 'Skipping: DUOLINGO_LIVE_TESTS=1, DUOLINGO_USERNAME, DUOLINGO_JWT, or DUOLINGO_TEST_USERNAME not set'
     : false;
 
 let server: McpServer;

@@ -25,8 +25,7 @@ checkout after a hook was added. The hook checks what the fast CI jobs check:
 - When the commit changes `.github/` or `mise.toml`, also actionlint (with
   shellcheck) and zizmor (offline) in the versions of `mise.toml`.
 
-The hook does not run the tests, because they call the live API when
-credentials are set. Never bypass the hooks with `--no-verify`.
+The hook does not run the tests. Never bypass the hooks with `--no-verify`.
 
 | Command                    | What it does                                                     |
 | -------------------------- | ---------------------------------------------------------------- |
@@ -35,7 +34,8 @@ credentials are set. Never bypass the hooks with `--no-verify`.
 | `mise run typecheck`       | Type-checks without writing files.                               |
 | `mise run lint`            | Runs ESLint. `mise run lint:fix` fixes what it can.              |
 | `mise run format`          | Formats with Prettier. `mise run format:check` only checks.      |
-| `mise run test`            | Runs the tests.                                                  |
+| `mise run test`            | Runs the tests, without the live API tests.                      |
+| `mise run test:live`       | Runs the integration tests against the live API.                 |
 | `mise run test:watch`      | Runs the tests on every change.                                  |
 | `mise run test:coverage`   | Runs the tests with coverage.                                    |
 | `mise run check`           | Runs typecheck, lint, format:check and test.                     |
@@ -51,17 +51,18 @@ public image, so the Docker MCP Toolkit runs the local build.
 
 ## The live API
 
-mise loads `.env` into the environment of every task and of `mise exec`, and
-the tests in `tests/integration/` call the live Duolingo API whenever
-`DUOLINGO_USERNAME` and `DUOLINGO_JWT` are set. So with credentials in `.env`,
-`mise run test`, `mise run check` and `mise run ci` call the live API with your
-account. `tests/integration/public-user.test.ts` also needs
-`DUOLINGO_TEST_USERNAME`, another user whose public profile it reads. The
-integration tests only read, they never change the account.
+The tests in `tests/integration/` call the live Duolingo API with your account.
+They only run when `DUOLINGO_LIVE_TESTS=1` is set together with
+`DUOLINGO_USERNAME` and `DUOLINGO_JWT`; otherwise they are skipped. So
+`mise run test`, `mise run check` and `mise run ci` stay offline even when
+mise loads credentials from `.env`. `mise run test:live` sets the opt-in and
+runs only the integration tests. `tests/integration/public-user.test.ts` also
+needs `DUOLINGO_TEST_USERNAME`, another user whose public profile it reads. The
+integration tests only read, they never change the account. CI sets the opt-in
+for its test run.
 
 The API is not public and Duolingo may block bursts of requests with a CAPTCHA.
-Keep the credentials out of `.env` when you don't mean to call the API, and
-never run the tests in a loop.
+Never run the live tests in a loop.
 
 ## Tests
 
@@ -77,7 +78,7 @@ mise exec -- bunx vitest run -t "getUserData"              # tests by name
 ```
 
 Every line of `src/` except `src/cli.ts` must be covered by the unit tests
-alone, since the integration tests are skipped without credentials.
+alone, since the integration tests are skipped without `DUOLINGO_LIVE_TESTS=1`.
 `mise run test:coverage` fails below 100 %, and Codecov checks the same on
 pull requests, for the changed lines and for the whole project.
 
