@@ -48,6 +48,20 @@ export function titleCase(key: string): string {
   return key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+/**
+ * Text that other users wrote, such as names and bios, with control
+ * characters and line or paragraph separators replaced by spaces, so it
+ * stays on its line and cannot pose as a new section of a reply. Anything
+ * that is not a string is returned unchanged.
+ */
+export function plainText<T>(value: T): T {
+  return (
+    typeof value === 'string'
+      ? value.replace(/[\p{Cc}\u2028\u2029]/gu, ' ')
+      : value
+  ) as T;
+}
+
 /** The string itself, or `undefined` when it is missing or empty. */
 export function nonEmpty(value: string | null | undefined): string | undefined {
   return value === null || value === undefined || value === ''

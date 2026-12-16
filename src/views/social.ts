@@ -3,7 +3,7 @@
  */
 
 import { getClient } from '../client/duolingo.js';
-import type { View } from './view.js';
+import { plainText, type View } from './view.js';
 
 export async function friendsView(): Promise<View> {
   const client = getClient();
@@ -12,10 +12,10 @@ export async function friendsView(): Promise<View> {
   const following = await client.getFollowing(userData.id);
 
   const friends = following.map((f) => ({
-    username: f.username,
+    username: plainText(f.username),
     id: f.userId,
     points: f.totalXp,
-    display_name: f.displayName,
+    display_name: plainText(f.displayName),
   }));
 
   return {
@@ -45,8 +45,8 @@ export async function leaderboardView(opts: {
     .map((f) => ({
       unit,
       id: f.userId,
-      username: f.username,
-      display_name: f.displayName,
+      username: plainText(f.username),
+      display_name: plainText(f.displayName),
       points: unit === 'week' ? (f.userScore?.score ?? 0) : f.totalXp,
     }))
     .sort((a, b) => b.points - a.points);
