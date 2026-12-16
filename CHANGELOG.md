@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.1.0](https://github.com/udondan/duolingo/compare/v3.0.2...v3.1.0) (2026-12-16)
+
+
+### Features
+
+* mark third-party text in MCP results as untrusted ([#194](https://github.com/udondan/duolingo/issues/194)) ([f7361d9](https://github.com/udondan/duolingo/commit/f7361d98427930ee78b5040ee21106dc1a42d507)), closes [#141](https://github.com/udondan/duolingo/issues/141)
+* retry transient API errors ([#192](https://github.com/udondan/duolingo/issues/192)) ([c344ab3](https://github.com/udondan/duolingo/commit/c344ab3357e71cd6b0984e89b123033849ede13e))
+
+
+### Bug Fixes
+
+* only apply known keys from the config file ([#191](https://github.com/udondan/duolingo/issues/191)) ([9873a44](https://github.com/udondan/duolingo/commit/9873a447ac2c8fcf8a7acbd1f1cada48ffe7ef03)), closes [#143](https://github.com/udondan/duolingo/issues/143)
+
 ## [3.0.2](https://github.com/udondan/duolingo/compare/v3.0.1...v3.0.2) (2026-12-14)
 
 
