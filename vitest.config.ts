@@ -13,7 +13,7 @@ export default defineConfig({
       include: ['src/**/*.ts'],
       exclude: ['src/cli.ts'],
       // The unit tests alone must cover everything, as the live tests are
-      // skipped without credentials.
+      // skipped without DUOLINGO_LIVE_TESTS=1.
       thresholds: { 100: true },
     },
   },
