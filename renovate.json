@@ -18,6 +18,11 @@
       "matchManagers": ["dockerfile"],
       "matchDepTypes": ["final"],
       "semanticCommitType": "build"
+    },
+    {
+      "description": "docker/mcp-gateway marks every GitHub release as a pre-release, which Renovate skips as unstable by default.",
+      "matchPackageNames": ["docker/mcp-gateway"],
+      "ignoreUnstable": false
     }
   ],
   "lockFileMaintenance": {
