@@ -198,9 +198,9 @@ export function registerAccountTools(server: McpServer): void {
       },
       annotations: WRITE,
     },
-    ({ language_abbr, from_language, response_format }) =>
+    ({ language_abbr, from_language, response_format }, { signal }) =>
       reply(
-        () => switchCourseView({ language_abbr, from_language }),
+        () => switchCourseView({ language_abbr, from_language, signal }),
         response_format,
       ),
   );
