@@ -777,6 +777,16 @@ describe('DuolingoClient', () => {
       return httpMock(client).patch.mock.calls[0]!;
     }
 
+    it('does not send the switch once the caller stopped waiting', async () => {
+      const client = makeSwitchClient({ status: 200, data: {} });
+      const controller = new AbortController();
+      controller.abort();
+      await expect(
+        client.switchCourse('fr', 'de', controller.signal),
+      ).rejects.toThrow();
+      expect(httpMock(client).patch).not.toHaveBeenCalled();
+    });
+
     it('switches to the course of a language', async () => {
       const client = makeSwitchClient({
         status: 200,

@@ -509,6 +509,11 @@ const urlWithVoice = await client.buildAudioUrl('hola', 'es', 'beaes');
 
 #### Error Handling
 
+Read requests that fail for a transient reason (HTTP 429, 500, 502, 503, 504
+or a connection reset) are retried twice, after about 1 and 3 seconds or as
+long as `Retry-After` asks for (at most 5 seconds). Other errors, and writes
+such as switching the course, are not retried.
+
 ```typescript
 import {
   DuolingoClient,
@@ -556,6 +561,7 @@ src/
 │   ├── courses.ts     # Picking the course to switch to
 │   ├── tts.ts         # TTS voices and audio URLs
 │   ├── types.ts       # TypeScript interfaces for all API responses
+│   ├── retry.ts       # Retrying of transient errors
 │   └── errors.ts      # Custom error classes
 ├── views/
 │   ├── account.ts     # Languages, courses, shop, health, currencies

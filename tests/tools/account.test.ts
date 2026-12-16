@@ -639,7 +639,11 @@ describe('Account Tools', () => {
         from_language: 'en',
       });
       expect(result).toBe("Switched the active course to Spanish (from 'en').");
-      expect(mockClient.switchCourse).toHaveBeenCalledWith('es', 'en');
+      expect(mockClient.switchCourse).toHaveBeenCalledWith(
+        'es',
+        'en',
+        expect.any(AbortSignal),
+      );
     });
 
     it('returns the course as JSON', async () => {
@@ -651,7 +655,11 @@ describe('Account Tools', () => {
         response_format: 'json',
       });
       expect(JSON.parse(result)).toMatchObject({ id: 'DUOLINGO_ES_EN' });
-      expect(mockClient.switchCourse).toHaveBeenCalledWith('es', undefined);
+      expect(mockClient.switchCourse).toHaveBeenCalledWith(
+        'es',
+        undefined,
+        expect.any(AbortSignal),
+      );
     });
 
     it('names the language code when the course has no title', async () => {

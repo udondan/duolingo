@@ -79,10 +79,13 @@ export async function coursesView(opts: { username?: string }): Promise<View> {
 export async function switchCourseView(opts: {
   language_abbr: string;
   from_language?: string;
+  /** Aborted when the caller stopped waiting; the switch is then not sent. */
+  signal?: AbortSignal;
 }): Promise<View> {
   const course = await getClient().switchCourse(
     opts.language_abbr,
     opts.from_language,
+    opts.signal,
   );
   const title = course.title ?? opts.language_abbr;
   return {

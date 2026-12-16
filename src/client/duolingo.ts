@@ -21,6 +21,7 @@ import {
   type VoiceUrlDictionary,
 } from './tts.js';
 import { findCourse, isSameCourse } from './courses.js';
+import { withRetries } from './retry.js';
 import type {
   DuolingoCourse,
   DuolingoCurrentCourse,
@@ -549,11 +550,14 @@ export class DuolingoClient {
    * when the user learns the language from more than one language. Accepts
    * the legacy code 'zs' for Chinese as well as 'zh'.
    *
-   * Returns the course that is now active.
+   * Returns the course that is now active. Once `signal` is aborted, for
+   * example because the caller stopped waiting while a read was retried, the
+   * switch is not sent; a switch already sent cannot be taken back.
    */
   async switchCourse(
     langAbbr: string,
     fromLanguage?: string,
+    signal?: AbortSignal,
   ): Promise<DuolingoCourse> {
     const userId = await this.getAuthenticatedUserId();
     const course = findCourse(
@@ -562,6 +566,7 @@ export class DuolingoClient {
       fromLanguage,
     );
 
+    signal?.throwIfAborted();
     const fields = encodeURIComponent('fromLanguage,learningLanguage');
     const resp = await this.makePatchRequest<Partial<DuolingoCourse>>(
       `${BASE_URL}/2023-05-23/users/${userId}?fields=${fields}`,
@@ -616,9 +621,14 @@ export class DuolingoClient {
     }
   }
 
+  /**
+   * GET a URL. Transient failures (429, 5xx, connection resets) are retried
+   * a few times; the last error is thrown as it would be without retries.
+   * POST and PATCH are not retried, as they may not be idempotent.
+   */
   private async makeRequest<T>(url: string): Promise<T> {
     try {
-      const resp = await this.http.get<T>(url);
+      const resp = await withRetries(() => this.http.get<T>(url));
       return resp.data;
     } catch (err) {
       throw toRequestError(err, url);
