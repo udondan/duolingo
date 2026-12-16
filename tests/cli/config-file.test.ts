@@ -17,7 +17,7 @@ import {
   loadConfigFile,
 } from '../../src/cli/config-file.js';
 
-const KEYS = ['DUO_TEST_A', 'DUO_TEST_B', 'DUO_TEST_C'];
+const KEYS = ['DUOLINGO_USERNAME', 'DUOLINGO_JWT', 'NODE_OPTIONS_TEST'];
 
 describe('loadConfigFile', () => {
   let dir: string;
@@ -58,41 +58,52 @@ describe('loadConfigFile', () => {
     expect(stderr).not.toHaveBeenCalled();
   });
 
-  it('loads KEY=VALUE pairs and skips comments, blanks and junk', () => {
+  it('loads the known keys and skips comments, blanks and junk', () => {
     const path = writeConfig(
       [
         '# comment',
         '',
-        '  DUO_TEST_A = first  ',
-        'DUO_TEST_B=a=b=c',
+        '  DUOLINGO_USERNAME = first  ',
+        'DUOLINGO_JWT=a=b=c',
         '=no-key',
         'no equals sign',
-        'invalid-key=x',
-        '__proto__=polluted',
       ].join('\n'),
     );
 
     loadConfigFile(path);
 
-    expect(process.env.DUO_TEST_A).toBe('first');
-    expect(process.env.DUO_TEST_B).toBe('a=b=c');
-    expect(process.env['invalid-key']).toBeUndefined();
-    expect(Object.hasOwn(process.env, '__proto__')).toBe(false);
+    expect(process.env.DUOLINGO_USERNAME).toBe('first');
+    expect(process.env.DUOLINGO_JWT).toBe('a=b=c');
     expect(stderr).not.toHaveBeenCalled();
   });
 
+  it('ignores unknown keys with a warning', () => {
+    const path = writeConfig(
+      ['NODE_OPTIONS_TEST=--require evil.js', '__proto__=polluted'].join('\n'),
+    );
+
+    loadConfigFile(path);
+
+    expect(process.env.NODE_OPTIONS_TEST).toBeUndefined();
+    expect(Object.hasOwn(process.env, '__proto__')).toBe(false);
+    expect(warnings()).toContain(
+      `ignoring unknown key NODE_OPTIONS_TEST in config file ${path}`,
+    );
+    expect(warnings()).toContain('ignoring unknown key __proto__');
+  });
+
   it('does not override existing environment variables', () => {
-    process.env.DUO_TEST_C = 'from-env';
-    loadConfigFile(writeConfig('DUO_TEST_C=from-file'));
-    expect(process.env.DUO_TEST_C).toBe('from-env');
+    process.env.DUOLINGO_USERNAME = 'from-env';
+    loadConfigFile(writeConfig('DUOLINGO_USERNAME=from-file'));
+    expect(process.env.DUOLINGO_USERNAME).toBe('from-env');
   });
 
   it.skipIf(process.platform === 'win32')(
     'refuses a file other users can read',
     () => {
-      const path = writeConfig('DUO_TEST_A=secret', 0o644);
+      const path = writeConfig('DUOLINGO_JWT=secret', 0o644);
       loadConfigFile(path);
-      expect(process.env.DUO_TEST_A).toBeUndefined();
+      expect(process.env.DUOLINGO_JWT).toBeUndefined();
       expect(warnings()).toContain('other users can access it (mode 644)');
       expect(warnings()).toContain(`chmod 0600 "${path}"`);
     },
@@ -108,9 +119,9 @@ describe('loadConfigFile', () => {
   it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
     'warns when the file cannot be read',
     () => {
-      const path = writeConfig('DUO_TEST_A=secret', 0o000);
+      const path = writeConfig('DUOLINGO_JWT=secret', 0o000);
       loadConfigFile(path);
-      expect(process.env.DUO_TEST_A).toBeUndefined();
+      expect(process.env.DUOLINGO_JWT).toBeUndefined();
       expect(warnings()).toContain(`unable to read config file ${path}`);
     },
   );
