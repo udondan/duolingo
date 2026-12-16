@@ -3,7 +3,7 @@
  */
 
 import { getClient } from '../client/duolingo.js';
-import { resolveUserId, titleCase, type View } from './view.js';
+import { plainText, resolveUserId, titleCase, type View } from './view.js';
 
 /** A language course: its name and the abbreviation the language tools take. */
 export interface LearningLanguage {
@@ -58,7 +58,7 @@ export async function coursesView(opts: { username?: string }): Promise<View> {
     data: courses,
     message: courses.length === 0 ? 'No courses found.' : undefined,
     markdown: () => {
-      const lines = [`# Courses for ${v2.username}`, ''];
+      const lines = [`# Courses for ${plainText(v2.username)}`, ''];
       for (const course of courses) {
         const label = SUBJECT_LABELS[course.subject] ?? course.subject;
         const title =

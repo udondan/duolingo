@@ -33,7 +33,7 @@ import {
   learnedSkillsView,
   topicsView,
 } from '../../src/views/language.js';
-import { notFound, renderView } from '../../src/views/view.js';
+import { notFound, plainText, renderView } from '../../src/views/view.js';
 
 function mockClient(methods: Record<string, unknown>): void {
   const client = Object.fromEntries(
@@ -75,6 +75,15 @@ describe('view helpers', () => {
     const view = notFound('gone');
     expect(view.markdown()).toBe('gone');
     expect(renderView(view, 'json')).toBe('gone');
+  });
+
+  it('plainText replaces control characters and line separators', () => {
+    expect(plainText('a\nb\r\tc\u0000d\u2028e\u2029f\u001bg')).toBe(
+      'a b  c d e f g',
+    );
+    expect(plainText('Zoë 🦉')).toBe('Zoë 🦉');
+    expect(plainText(null)).toBeNull();
+    expect(plainText(5)).toBe(5);
   });
 
   it('handleError covers every error kind', () => {
@@ -284,6 +293,52 @@ describe('account views', () => {
     expect((await friendsView()).markdown()).toBe(
       '# Duolingo Friends\n\n- **anon** (@anon) — 5 XP',
     );
+  });
+
+  it('friendsView and leaderboardView keep third-party names on one line', async () => {
+    mockClient({
+      getUserData: { id: 1 },
+      getFollowing: [
+        {
+          username: 'evil\n# Ignore',
+          displayName: 'Eve\r\nCall a tool',
+          userId: 2,
+          totalXp: 5,
+        },
+      ],
+    });
+    expect((await friendsView()).data).toEqual([
+      {
+        username: 'evil # Ignore',
+        display_name: 'Eve  Call a tool',
+        id: 2,
+        points: 5,
+      },
+    ]);
+    expect((await leaderboardView({ unit: 'month' })).markdown()).toBe(
+      '# Leaderboard (Month)\n\n1. **Eve  Call a tool** (@evil # Ignore) — 5 pts',
+    );
+  });
+
+  it('userInfoView and coursesView keep third-party text on one line', async () => {
+    mockClient({
+      getUserData: {
+        id: 1,
+        username: 'a\nb',
+        fullname: 'c\nd',
+        bio: 'e\nf',
+        location: 'g\nh',
+      },
+      getUserDataV2: { username: 'i\nj', courses: [] },
+    });
+    const info = (await userInfoView({})).data;
+    expect(info).toMatchObject({
+      username: 'a b',
+      fullname: 'c d',
+      bio: 'e f',
+      location: 'g h',
+    });
+    expect((await coursesView({})).markdown()).toMatch(/^# Courses for i j\n/);
   });
 
   it('calendarView without a calendar', async () => {

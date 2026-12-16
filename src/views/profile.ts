@@ -4,7 +4,7 @@
 
 import { getClient } from '../client/duolingo.js';
 import type { DuolingoUserData } from '../client/types.js';
-import { bullet, nonEmpty, titleCase, type View } from './view.js';
+import { bullet, nonEmpty, plainText, titleCase, type View } from './view.js';
 
 /**
  * Follower counts moved to tracking_properties in the current API. Prefer
@@ -17,10 +17,10 @@ function followCount(tracked: number | undefined, fallback: unknown): unknown {
 function userInfo(userData: DuolingoUserData) {
   const tp = userData.tracking_properties ?? {};
   return {
-    username: userData.username,
-    fullname: userData.fullname,
-    bio: userData.bio,
-    location: userData.location,
+    username: plainText(userData.username),
+    fullname: plainText(userData.fullname),
+    bio: plainText(userData.bio),
+    location: plainText(userData.location),
     avatar: userData.avatar,
     id: userData.id,
     num_followers: followCount(tp.num_followers, userData.num_followers),
