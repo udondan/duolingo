@@ -387,16 +387,18 @@ describe('program', () => {
 
   it('loads credentials from the config file', async () => {
     const path = join(configDir, 'config');
-    writeFileSync(path, 'DUO_CLI_TEST=from-file\n');
+    writeFileSync(path, 'DUOLINGO_USERNAME=from-file\n');
     chmodSync(path, 0o600);
-    delete process.env.DUO_CLI_TEST;
+    const saved = process.env.DUOLINGO_USERNAME;
+    delete process.env.DUOLINGO_USERNAME;
     mockClient();
 
     try {
       expect(await main(['health'], { configFile: path })).toBe(0);
-      expect(process.env.DUO_CLI_TEST).toBe('from-file');
+      expect(process.env.DUOLINGO_USERNAME).toBe('from-file');
     } finally {
-      delete process.env.DUO_CLI_TEST;
+      if (saved === undefined) delete process.env.DUOLINGO_USERNAME;
+      else process.env.DUOLINGO_USERNAME = saved;
     }
   });
 });
