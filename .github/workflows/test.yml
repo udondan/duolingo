@@ -149,6 +149,7 @@ jobs:
       - name: Test
         run: bun run test:coverage
         env:
+          DUOLINGO_LIVE_TESTS: '1'
           DUOLINGO_USERNAME: ${{ secrets.DUOLINGO_USERNAME }}
           DUOLINGO_JWT: ${{ secrets.DUOLINGO_JWT }}
           DUOLINGO_TEST_USERNAME: ${{ secrets.DUOLINGO_TEST_USERNAME }}

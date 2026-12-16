@@ -82,8 +82,14 @@ run = "bun run format:check"
 depends = ["install"]
 
 [tasks.test]
-description = "Run unit and integration tests"
+description = "Run the tests (the live API tests only with DUOLINGO_LIVE_TESTS=1)"
 run = "bun run test"
+depends = ["install"]
+
+[tasks."test:live"]
+description = "Run the integration tests against the live Duolingo API (needs credentials)"
+run = "bun run test tests/integration"
+env = { DUOLINGO_LIVE_TESTS = "1" }
 depends = ["install"]
 
 [tasks."test:watch"]

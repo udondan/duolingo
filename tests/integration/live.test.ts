@@ -1,11 +1,13 @@
 /**
  * Integration tests that fire against the live Duolingo API.
  *
- * These tests require DUOLINGO_USERNAME and DUOLINGO_JWT environment variables.
+ * These tests require DUOLINGO_LIVE_TESTS=1 plus the DUOLINGO_USERNAME and
+ * DUOLINGO_JWT environment variables. Without the opt-in they are skipped,
+ * even when credentials are set (for example from .env).
  * They test the actual API responses to catch regressions when the Duolingo
  * API changes its response shape.
  *
- * Run with: bun run test (all tests) or vitest run tests/integration
+ * Run with: mise run test:live
  *
  * These tests are read-only: they never purchase items or mutate state.
  */
@@ -17,8 +19,9 @@ import { DuolingoClient, resetClient } from '../../src/client/duolingo.js';
 // Setup
 // ---------------------------------------------------------------------------
 
-const USERNAME = process.env.DUOLINGO_USERNAME;
-const JWT = process.env.DUOLINGO_JWT;
+const LIVE = process.env.DUOLINGO_LIVE_TESTS === '1';
+const USERNAME = LIVE ? process.env.DUOLINGO_USERNAME : undefined;
+const JWT = LIVE ? process.env.DUOLINGO_JWT : undefined;
 const TEST_USERNAME = process.env.DUOLINGO_TEST_USERNAME ?? 'testuser123';
 
 function skipIfNoCredentials() {
