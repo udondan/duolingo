@@ -13,7 +13,7 @@ actionlint = "1.7.12"
 shellcheck = "0.12.0"
 zizmor = "1.33.1"
 # The `docker mcp` plugin for the Docker CI job. Docker Desktop ships its own.
-"github:docker/mcp-gateway" = "0.44.1"
+"github:docker/mcp-gateway" = "0.44.3"
 
 [env]
 # Load .env file if present (never commit this file)
