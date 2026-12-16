@@ -267,8 +267,9 @@ plain text in the client configuration.
 
 Requires Docker Desktop with the MCP Toolkit enabled.
 
-1. Download the server definition [`docker-mcp.yml`](docker-mcp.yml) and add it
-   to a Toolkit profile. The Toolkit only reads such files from its catalogs
+1. Download the server definition
+   [`docker-mcp.yml`](https://github.com/udondan/duolingo/blob/main/docker-mcp.yml)
+   and add it to a Toolkit profile. The Toolkit only reads such files from its catalogs
    directory:
 
    ```bash
@@ -598,7 +599,7 @@ a public issue. To contribute, see
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT — see [LICENSE](https://github.com/udondan/duolingo/blob/main/LICENSE)
 
 ## Disclaimer
 
