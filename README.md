@@ -92,7 +92,8 @@ chmod 0600 ~/.config/duolingo/config
 ```
 
 The file is only read when no other user can access it (mode `0600`).
-Environment variables take precedence over the file.
+Environment variables take precedence over the file. Other keys in the file
+are ignored with a warning.
 
 ### Commands
 

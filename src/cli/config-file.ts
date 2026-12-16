@@ -1,9 +1,11 @@
 /**
  * Config file loader for the Duolingo CLI.
  *
- * Reads ~/.config/duolingo/config (or the path given) and applies any
- * KEY=VALUE entries to process.env, but only when the variable is not
- * already set. Environment variables always take precedence.
+ * Reads ~/.config/duolingo/config (or the path given) and applies its
+ * DUOLINGO_USERNAME and DUOLINGO_JWT entries to process.env, but only when
+ * the variable is not already set. Environment variables always take
+ * precedence. Other keys are ignored with a warning, so the file cannot
+ * change the behaviour of Node or of child processes (e.g. NODE_OPTIONS).
  *
  * File format:
  *   # comment
@@ -26,7 +28,8 @@ function warn(message: string): void {
   process.stderr.write(`[duolingo] Warning: ${message}\n`);
 }
 
-const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+/** The only keys the CLI reads from the config file. */
+const KNOWN_KEYS = new Set(['DUOLINGO_USERNAME', 'DUOLINGO_JWT']);
 
 /**
  * Load the config file and apply entries to process.env.
@@ -66,11 +69,9 @@ export function loadConfigFile(path = defaultConfigFilePath()): void {
     const key = line.slice(0, eq).trim();
     const value = line.slice(eq + 1).trim();
 
-    if (
-      !UNSAFE_KEYS.has(key) &&
-      /^[A-Z_][A-Z0-9_]*$/i.test(key) &&
-      !Object.hasOwn(process.env, key)
-    ) {
+    if (!KNOWN_KEYS.has(key)) {
+      warn(`ignoring unknown key ${key} in config file ${path}.`);
+    } else if (!Object.hasOwn(process.env, key)) {
       process.env[key] = value;
     }
   }
