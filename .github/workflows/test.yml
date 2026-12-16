@@ -260,6 +260,17 @@ jobs:
           ln -s "$(mise which docker-mcp)" ~/.docker/cli-plugins/docker-mcp
           docker mcp version
 
+      # Docker Hub sometimes refuses anonymous pulls from the shared runner
+      # IPs. Pull the base images through Google's Docker Hub mirror instead;
+      # the daemon falls back to Docker Hub for images the mirror lacks.
+      - name: Use a Docker Hub mirror
+        run: |
+          config=/etc/docker/daemon.json
+          current=$(sudo cat "$config" 2>/dev/null || echo '{}')
+          jq '."registry-mirrors" = ["https://mirror.gcr.io"]' <<<"$current" | sudo tee "$config" >/dev/null
+          sudo systemctl restart docker
+          docker info --format '{{.RegistryConfig.Mirrors}}'
+
       # Installs from the lock file (frozen) and compiles dist/ first.
       - run: mise run docker-build
 
