@@ -21,6 +21,7 @@ import {
   type VoiceUrlDictionary,
 } from './tts.js';
 import { findCourse, isSameCourse } from './courses.js';
+import { withRetries } from './retry.js';
 import type {
   DuolingoCourse,
   DuolingoCurrentCourse,
@@ -616,9 +617,14 @@ export class DuolingoClient {
     }
   }
 
+  /**
+   * GET a URL. Transient failures (429, 5xx, connection resets) are retried
+   * a few times; the last error is thrown as it would be without retries.
+   * POST and PATCH are not retried, as they may not be idempotent.
+   */
   private async makeRequest<T>(url: string): Promise<T> {
     try {
-      const resp = await this.http.get<T>(url);
+      const resp = await withRetries(() => this.http.get<T>(url));
       return resp.data;
     } catch (err) {
       throw toRequestError(err, url);
