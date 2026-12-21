@@ -64,7 +64,7 @@
     "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\""
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "axios": "1.22.0",
     "commander": "15.1.0",
     "zod": "4.6.7"
