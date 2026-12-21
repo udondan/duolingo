@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.1.1](https://github.com/udondan/duolingo/compare/v3.1.0...v3.1.1) (2026-12-21)
+
+
+### Dependencies
+
+* **deps:** update dependency @modelcontextprotocol/sdk to v1.32.3 ([#208](https://github.com/udondan/duolingo/issues/208)) ([1a82725](https://github.com/udondan/duolingo/commit/1a82725a222349e2217c4dc90ca3b0d1007bcce1))
+* **deps:** update node.js to 5f34ae8 ([#207](https://github.com/udondan/duolingo/issues/207)) ([4c0ad0c](https://github.com/udondan/duolingo/commit/4c0ad0c82fbf6eb420d69197e6b9e43fbffcb2a4))
+
 ## [3.1.0](https://github.com/udondan/duolingo/compare/v3.0.2...v3.1.0) (2026-12-16)
 
 
