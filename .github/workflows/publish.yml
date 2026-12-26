@@ -209,13 +209,9 @@ jobs:
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
       # Version tags on Docker Hub are immutable. When a run is repeated after
-      # the push, the image is taken as it is and only signed again.
+      # the push, the image is taken as it is and only signed again. The image
+      # is public, so this needs no login.
       - name: Look for the image on Docker Hub
         id: existing
         run: |
@@ -246,6 +242,12 @@ jobs:
       - name: Build
         if: steps.existing.outputs.digest == ''
         run: bun run build
+
+      # After the build, so the dependency install never runs with the token.
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       # Release tag v1.2.3 → 1.2.3, 1.2, 1 and latest. From the tag, not from
       # github.ref, so a run started by hand gets the same tags.

@@ -187,4 +187,6 @@ cosign. It also sets the Docker Hub description from `DOCKERHUB.md`.
 
 To finish a release whose publish run failed, start the workflow by hand with
 the release tag: `gh workflow run publish.yml -f tag=v1.2.3`. It runs the
-workflow of main, and every step skips what is published already.
+workflow of main, and every step skips what is published already. The
+environment `docker-hub`, which holds the Docker Hub token, therefore admits
+the tags `v*` and the branch `main`, and no other branch.

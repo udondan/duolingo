@@ -37,7 +37,8 @@ command, it runs the CLI. `-e NAME` without a value takes the variable from your
 shell:
 
 ```sh
-export DUOLINGO_USERNAME=your_username DUOLINGO_JWT=your_jwt_token
+export DUOLINGO_USERNAME=your_username
+read -rs DUOLINGO_JWT && export DUOLINGO_JWT # paste the token, kept out of shell history
 
 docker run --rm -e DUOLINGO_USERNAME -e DUOLINGO_JWT udondan/duolingo streak
 ```
@@ -62,7 +63,7 @@ credentials as environment variables.
 For Claude Code:
 
 ```sh
-claude mcp add duolingo -e DUOLINGO_USERNAME=your_username -e DUOLINGO_JWT=your_jwt_token \
+claude mcp add duolingo -e DUOLINGO_USERNAME="$DUOLINGO_USERNAME" -e DUOLINGO_JWT="$DUOLINGO_JWT" \
   -- docker run --rm -i -e DUOLINGO_USERNAME -e DUOLINGO_JWT udondan/duolingo
 ```
 
