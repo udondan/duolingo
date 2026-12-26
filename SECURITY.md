@@ -56,10 +56,11 @@ npm audit signatures
 ```
 
 The Docker image `udondan/duolingo` is signed with cosign, keyless through
-GitHub OIDC, by the publish workflow of this repository:
+GitHub OIDC, by the publish workflow of this repository: on the release tag, or
+on main when a failed release run is finished by hand:
 
 ```sh
 cosign verify udondan/duolingo:latest \
-  --certificate-identity-regexp '^https://github\.com/udondan/duolingo/\.github/workflows/publish\.yml@refs/tags/v' \
+  --certificate-identity-regexp '^https://github\.com/udondan/duolingo/\.github/workflows/publish\.yml@refs/(tags/v[0-9.]+|heads/main)$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```

@@ -151,8 +151,11 @@ Bun on the version of the Bun image there. Change them together.
 ## Documentation
 
 When you change commands, tools, options or environment variables, update the
-README in the same pull request, and `docker-mcp.yml` and `server.json` where
-they describe them.
+README in the same pull request, and every other document that describes
+them: [SECURITY.md](SECURITY.md), `docker-mcp.yml`, `server.json` and the
+Docker Hub page in [DOCKERHUB.md](DOCKERHUB.md) (quick start, variables, tools
+and commands, tags; at most 25,000 bytes, absolute links only). The publish
+workflow sets the Docker Hub page on every release.
 
 ## Commits
 
@@ -180,4 +183,8 @@ A published release starts `publish.yml`. It publishes the npm package with
 provenance, lists the server in the MCP Registry as
 `io.github.udondan/duolingo`, and pushes the Docker image `udondan/duolingo`
 for amd64 and arm64 (tags `x.y.z`, `x.y`, `x` and `latest`), signed with
-cosign.
+cosign. It also sets the Docker Hub description from `DOCKERHUB.md`.
+
+To finish a release whose publish run failed, start the workflow by hand with
+the release tag: `gh workflow run publish.yml -f tag=v1.2.3`. It runs the
+workflow of main, and every step skips what is published already.
