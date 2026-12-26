@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.2](https://github.com/udondan/duolingo/compare/v3.1.1...v3.1.2) (2026-12-26)
+
+
+### Dependencies
+
+* **deps:** update dependency axios to v1.23.0 ([#220](https://github.com/udondan/duolingo/issues/220)) ([9e7c62a](https://github.com/udondan/duolingo/commit/9e7c62a961a48e65e15350e724dff3b225caa89f))
+
 ## [3.1.1](https://github.com/udondan/duolingo/compare/v3.1.0...v3.1.1) (2026-12-21)
 
 
