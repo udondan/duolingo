@@ -190,6 +190,7 @@ describe('Package exports: runtime values', () => {
 // verify that the exported types have the expected shapes.
 // ---------------------------------------------------------------------------
 
+/* eslint-disable @typescript-eslint/no-unnecessary-type-annotations -- the annotations are the type checks */
 describe('Package exports: type shapes (compile-time)', () => {
   it('DuolingoUserData has required fields', () => {
     // This is a compile-time check — if the type is wrong, tsc fails
